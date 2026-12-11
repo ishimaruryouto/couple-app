@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { createClient } from "@/supabase/client";
 import Footer from "@/components/Footer/page";
+import styles from "./page.module.css";
 
 type Album = {
     id: string;
@@ -210,6 +211,7 @@ export default function AlbumDetailPage() {
                             <h1>{album.name}</h1>
 
                             <hr />
+
                             <section>
                                 <h2>ふたりの思い出</h2>
 
@@ -222,22 +224,21 @@ export default function AlbumDetailPage() {
                                     <ul>
                                         {posts.map((post) => (
                                             <li key={post.id}>
+                                                {/* 投稿日時 */}
                                                 <p>
                                                     {new Date(
                                                         post.created_at
                                                     ).toLocaleString("ja-JP")}
                                                 </p>
 
+                                                {/* メッセージ */}
                                                 {post.message && (
-                                                    <p
-                                                        style={{
-                                                            whiteSpace: "pre-wrap",
-                                                        }}
-                                                    >
+                                                    <p className={styles.postMessage}>
                                                         {post.message}
                                                     </p>
                                                 )}
 
+                                                {/* 以前の投稿写真 */}
                                                 {post.imageUrl && (
                                                     <Image
                                                         src={post.imageUrl}
@@ -245,26 +246,13 @@ export default function AlbumDetailPage() {
                                                         width={400}
                                                         height={300}
                                                         unoptimized
-                                                        style={{
-                                                            display: "block",
-                                                            width: "100%",
-                                                            maxWidth: "400px",
-                                                            height: "auto",
-                                                            borderRadius: "8px",
-                                                        }}
+                                                        className={styles.oldPhoto}
                                                     />
                                                 )}
 
+                                                {/* 投稿写真一覧 */}
                                                 {post.photoUrls.length > 0 && (
-                                                    <div
-                                                        style={{
-                                                            display: "grid",
-                                                            gridTemplateColumns: "repeat(3, 1fr)",
-                                                            gap: "10px",
-                                                            maxWidth: "600px",
-                                                            marginTop: "10px",
-                                                        }}
-                                                    >
+                                                    <div className={styles.photoGrid}>
                                                         {post.photoUrls.map((url, index) => (
                                                             <Image
                                                                 key={`${post.id}-${index}`}
@@ -273,17 +261,13 @@ export default function AlbumDetailPage() {
                                                                 width={200}
                                                                 height={200}
                                                                 unoptimized
-                                                                style={{
-                                                                    width: "100%",
-                                                                    aspectRatio: "1 / 1",
-                                                                    objectFit: "cover",
-                                                                    borderRadius: "8px",
-                                                                }}
+                                                                className={styles.photo}
                                                             />
                                                         ))}
                                                     </div>
                                                 )}
 
+                                                {/* 投稿者 */}
                                                 <p>
                                                     {post.user_id === userId
                                                         ? "あなたの投稿"
@@ -309,6 +293,7 @@ export default function AlbumDetailPage() {
             )}
 
             {message && <p role="status">{message}</p>}
+
             <Footer />
         </main>
     );
