@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import { createClient } from "@/supabase/client";
 import DailyMemories from "@/components/DailyMemories/page";
